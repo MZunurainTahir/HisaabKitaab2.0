@@ -1,0 +1,4 @@
+database/*.sqlite
+database/*.sqlite-journal
+.env
+*.log
