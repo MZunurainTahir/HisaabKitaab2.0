@@ -3,7 +3,6 @@
 **CS-344 Web Engineering · Assignment 2 (PHP and Fetch application)**
 **Student:** Muhammad Zun U Rain Tahir · **CMS:** 527352 · **Class:** BESE 15 B
 **Assigned idea:** #38 – Group Expense Tracker
-**Assigned extra rule / data variant:** _<write the rule from page 4 of the brief here>_
 **Assignment 1 repo (client-side version):** https://github.com/MZunurainTahir/HisaabKitaab
 
 ## What it is
@@ -37,8 +36,8 @@ Unchanged from Assignment 1: equal / exact / percentage / weighted splits in who
 ## Run it (PHP 8.1 or newer, with the `pdo_sqlite` extension)
 
 ```bash
-git clone https://github.com/MZunurainTahir/HisaabKitaab.git
-cd HisaabKitaab
+git clone https://github.com/MZunurainTahir/HisaabKitaab2.0.git
+cd HisaabKitaab2.0
 
 php database/seed.php          # creates the database + a demo account (password is printed once)
 php -S localhost:8000 -t public
@@ -100,7 +99,7 @@ Responses are `{"ok":true,"state":{...}}` or `{"ok":false,"error":{"code","messa
 ## Folder structure
 
 ```
-HisaabKitaab/
+HisaabKitaab2.0/
 ├── public/               web root (php -S ... -t public)
 │   ├── index.php         the app page (needs login)
 │   ├── login.php  logout.php
@@ -129,13 +128,6 @@ HisaabKitaab/
 | ![JSON](screenshots/15-json-endpoint.png) JSON endpoint | ![Tests](screenshots/18-test-results.png) Test results |
 | ![Dark](screenshots/16-dark-mode.png) Dark mode | ![Mobile](screenshots/17-mobile.png) Mobile |
 
-## Live change (viva) cheat sheet
-
-- **Change the description limit:** `Ledger::parseExpense()` → `cleanText(..., 'Description', 3, 60)` (and `maxlength` in `index.php`).
-- **Add a currency:** `Ledger::RATES` in `src/Ledger.php` and `EXCHANGE_RATES` + the `<select>` in the front end.
-- **Add a category:** `Ledger::CATEGORIES` and `CATEGORIES` in `public/js/app.js`.
-- **Show where CSRF is checked:** `public/api.php`, step 2.
-- **Show prepared statements:** any `->prepare(` in `src/Ledger.php`.
 
 ## AI assistance and credits
 
